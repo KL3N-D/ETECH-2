@@ -1,0 +1,52 @@
+<%- include('../partials/header.ejs') %>
+
+<link rel="stylesheet" href="/stylesheets/style_list.css" type="text/css">
+<div class="container">
+
+  <div class="row" id="container_list-products">
+    <% for (var i=0; i< powerSupply_list.length; i++) { %>
+    <div class="col-md-3 mb-3">
+      <div class="card h-100">
+        <% const prod = {name:powerSupply_list[i].name,
+        id:powerSupply_list[i]._id, price: powerSupply_list[i].price,
+        image:powerSupply_list[i].image }%>
+
+        <img style="padding:10px;"
+          src="<%=  typeof powerSupply_list[i].toObject().image !== 'undefined' ? powerSupply_list[i].image : 'https://via.placeholder.com/300x200' %>"
+          class="card-img-top"
+          alt="<%= powerSupply_list[i].name%>"
+        />
+        <div class="card-body">
+          <h5 class="card-title"> 
+              <a href="<%= powerSupply_list[i].url %>">
+                <%= powerSupply_list[i].name.slice(0, 25) + (powerSupply_list[i].name.length > 25 ? '...' : '')%>
+              </a> 
+            </h5>
+          <p class="card-text">
+            <% for (var j = 0; j < powerSupply_list[i].brand.length; j++) { %>
+            <%= powerSupply_list[i].brand[j].name %> <% } %> <%=
+            powerSupply_list[i].certification %> <br />
+            <%= powerSupply_list[i].power %> W <br />
+            <span class="badge badge-success badge-pill">
+              <%= "$" + powerSupply_list[i].price.toLocaleString() + " ARS"%>
+            </span>
+          </p>
+          <button
+            value="<%= JSON.stringify(prod)%>"
+            class="btn btn-primary product-cart"
+            id="btn-cart-add"
+          >
+            Add Cart
+          </button>
+        </div>
+      </div>
+    </div>
+    <% } %>
+  </div>
+  <% if(powerSupply_list.length === 0) { %>
+  <div class="text-center my-5">
+    <h3>There are no powerSupplys.</h3>
+  </div>
+  <% } %>
+</div>
+<%- include('../partials/footer.ejs') %>
